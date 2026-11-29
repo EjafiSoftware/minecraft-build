@@ -1,5 +1,6 @@
 package com.ejafi.smoke;
 
+import net.datafaker.Faker;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -15,7 +16,8 @@ public final class SmokeBlockGameTests {
 
     @GameTest(template = EMPTY_7X7X7)
     public static void set_block_places_smoke_block_by_default(GameTestHelper helper) {
-        BlockPos pos = new TemplatePosFaker().generate();
+        Faker faker = GameTestFakers.create(helper);
+        BlockPos pos = new TemplatePosFaker(faker).generate();
 
         helper.setBlock(pos, SmokeBlocks.SMOKE_BLOCK.get());
 
