@@ -39,7 +39,7 @@ The mod's `build.gradle` applies the plugin and declares only the dependencies t
 
 ```groovy
 plugins {
-    id 'com.ejafi.neoforge-mod' version '1.5.1'
+    id 'com.ejafi.neoforge-mod' version '1.6.0'
 }
 ```
 
@@ -67,7 +67,8 @@ The plugin reads these from the mod's `gradle.properties`, and the build fails n
 - **Compilation.** Java 21, UTF-8, and NullAway at error severity in `OnlyNullMarked` mode, so a package is checked once its `package-info.java` carries `@NullMarked`. `-Werror` makes every javac and Error Prone warning fail the build.
 - **Static analysis.** PMD runs over every source set with the rules in `convention-plugin/src/main/resources/com/ejafi/gradle/pmd-ruleset.xml`. That file holds the best practices, error prone, multithreading, performance, and security categories, minus the rules that misread Minecraft and Java 21 idioms or repeat an Error Prone check. `cpdCheck` fails on any duplicated block of 100 tokens or more across the source sets. `./gradlew check`, and so `build`, runs both.
 - **Formatting.** Spotless with palantir-java-format over `src/*/java/**`. `./gradlew spotlessApply` formats every source set.
-- **Dependencies.** JSpecify as `compileOnly` everywhere. JUnit Jupiter, AssertJ, and `testframework` for unit tests. Datafaker for test fixtures, GameTests, and the dev runs.
+- **Dependencies.** JSpecify as `compileOnly` everywhere. JUnit Jupiter, AssertJ, and `testframework` for unit tests. Datafaker for test fixtures, GameTests, and the dev runs. The JUnit Jupiter API is `compileOnly` for test fixtures, so a fixture can be a JUnit extension without JUnit reaching the dev runs.
+- **Seed replay.** `-Dfaker.seed=<seed>` on the Gradle command line reaches every `Test` task and every run as the `faker.seed` system property, so a failing test or GameTest reruns with the same generated data.
 
 ## CI and releases
 
@@ -90,14 +91,14 @@ concurrency:
 
 jobs:
   gate:
-    uses: EjafiSoftware/minecraft-build/.github/workflows/mod-gate.yml@v1.5.1
+    uses: EjafiSoftware/minecraft-build/.github/workflows/mod-gate.yml@v1.6.0
     permissions:
       contents: read
       packages: read
 
   codeql:
     if: github.ref == 'refs/heads/main'
-    uses: EjafiSoftware/minecraft-build/.github/workflows/mod-codeql.yml@v1.5.1
+    uses: EjafiSoftware/minecraft-build/.github/workflows/mod-codeql.yml@v1.6.0
     permissions:
       contents: read
       packages: read
@@ -106,7 +107,7 @@ jobs:
   release:
     if: github.ref_type == 'tag'
     needs: gate
-    uses: EjafiSoftware/minecraft-build/.github/workflows/mod-release.yml@v1.5.1
+    uses: EjafiSoftware/minecraft-build/.github/workflows/mod-release.yml@v1.6.0
     permissions:
       contents: write
     with:

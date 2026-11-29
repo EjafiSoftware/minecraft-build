@@ -13,6 +13,9 @@ plugins {
 var versions = new Properties()
 getClass().getResourceAsStream('/com/ejafi/gradle/versions.properties').withCloseable { versions.load(it) }
 
+var fakerSeedProperty = 'faker.seed'
+var fakerSeed = providers.systemProperty(fakerSeedProperty)
+
 version = project.mod_version
 group = project.mod_group_id
 
@@ -62,6 +65,9 @@ neoForge {
             sourceSet = sourceSets.gameTest
             systemProperty 'forge.logging.markers', 'REGISTRIES'
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            if (fakerSeed.isPresent()) {
+                systemProperty fakerSeedProperty, fakerSeed.get()
+            }
             logLevel = org.slf4j.event.Level.DEBUG
         }
         client {
@@ -104,6 +110,8 @@ dependencies {
     testFixturesCompileOnly "org.jspecify:jspecify:${versions.jspecify}"
 
     testFixturesApi "net.datafaker:datafaker:${versions.datafaker}"
+    testFixturesCompileOnly platform("org.junit:junit-bom:${versions.junit}")
+    testFixturesCompileOnly 'org.junit.jupiter:junit-jupiter-api'
 
     testImplementation platform("org.junit:junit-bom:${versions.junit}")
     testImplementation 'org.junit.jupiter:junit-jupiter'
@@ -188,6 +196,12 @@ tasks.named('check').configure {
 
 tasks.named('test', Test).configure {
     useJUnitPlatform()
+}
+
+tasks.withType(Test).configureEach {
+    if (fakerSeed.isPresent()) {
+        systemProperty fakerSeedProperty, fakerSeed.get()
+    }
 }
 
 tasks.withType(Wrapper).configureEach {
