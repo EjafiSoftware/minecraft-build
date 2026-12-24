@@ -31,4 +31,4 @@ A version change is made only in `gradle/libs.versions.toml`. A library the plug
 
 ## Coding standards
 
-The smoke mod follows the frie-skills skills `brandon-standards` with its `references/java.md`, `neoforge-modding`, and `engineering-patterns`.
+The smoke mod follows the frie skills `frie-core:engineering-patterns`, `frie-java:standards`, `frie-gamedev:standards`, and `frie-neoforge:standards`.
