@@ -39,7 +39,7 @@ The mod's `build.gradle` applies the plugin and declares only the dependencies t
 
 ```groovy
 plugins {
-    id 'com.ejafi.neoforge-mod' version '1.6.0'
+    id 'com.ejafi.neoforge-mod' version '1.6.1'
 }
 ```
 
@@ -91,14 +91,14 @@ concurrency:
 
 jobs:
   gate:
-    uses: EjafiSoftware/minecraft-build/.github/workflows/mod-gate.yml@v1.6.0
+    uses: EjafiSoftware/minecraft-build/.github/workflows/mod-gate.yml@v1.6.1
     permissions:
       contents: read
       packages: read
 
   codeql:
     if: github.ref == 'refs/heads/main'
-    uses: EjafiSoftware/minecraft-build/.github/workflows/mod-codeql.yml@v1.6.0
+    uses: EjafiSoftware/minecraft-build/.github/workflows/mod-codeql.yml@v1.6.1
     permissions:
       contents: read
       packages: read
@@ -107,7 +107,7 @@ jobs:
   release:
     if: github.ref_type == 'tag'
     needs: gate
-    uses: EjafiSoftware/minecraft-build/.github/workflows/mod-release.yml@v1.6.0
+    uses: EjafiSoftware/minecraft-build/.github/workflows/mod-release.yml@v1.6.1
     permissions:
       contents: write
     with:
